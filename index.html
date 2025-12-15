@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tyutor XIU - Xalqaro innovatsion universitet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0f766e',
+                        secondary: '#f0fdfa',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .modal { display: none; }
+        .modal.active { display: flex; }
+        .mobile-menu { transform: translateX(100%); }
+        .mobile-menu.active { transform: translateX(0); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-md border-b border-gray-200 z-50">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold text-primary">Tyutor XIU</div>
+            <div class="hidden md:flex gap-8 text-sm">
+                <a href="#yonalishlar" class="text-gray-600 hover:text-primary transition">Yo'nalishlar</a>
+                <a href="#tadbirlar" class="text-gray-600 hover:text-primary transition">Tadbirlar</a>
+                <a href="#profilaktika" class="text-gray-600 hover:text-primary transition">Profilaktika</a>
+                <a href="#turarjoy" class="text-gray-600 hover:text-primary transition">Turar joy</a>
+                <a href="#hamkorlik" class="text-gray-600 hover:text-primary transition">Hamkorlik</a>
+            </div>
+            <div class="hidden md:flex gap-3">
+                <button onclick="openModal('loginModal')" class="px-5 py-2 text-sm border border-gray-300 rounded-lg hover:border-primary hover:text-primary transition">Kirish</button>
+                <button onclick="openModal('registerModal')" class="px-5 py-2 text-sm bg-primary text-white rounded-lg hover:bg-primary/90 transition">Ro'yxatdan o'tish</button>
+            </div>
+            <!-- Burger -->
+            <button onclick="toggleMobile()" class="md:hidden flex flex-col gap-1.5 p-2">
+                <span class="w-6 h-0.5 bg-gray-700 rounded"></span>
+                <span class="w-6 h-0.5 bg-gray-700 rounded"></span>
+                <span class="w-6 h-0.5 bg-gray-700 rounded"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-0 bg-white z-50 transition-transform duration-300 pt-20 px-6">
+        <button onclick="toggleMobile()" class="absolute top-5 right-6 text-3xl">&times;</button>
+        <div class="flex flex-col gap-4 text-lg">
+            <a href="#yonalishlar" onclick="toggleMobile()" class="py-2 border-b border-gray-100">Yo'nalishlar</a>
+            <a href="#tadbirlar" onclick="toggleMobile()" class="py-2 border-b border-gray-100">Tadbirlar</a>
+            <a href="#profilaktika" onclick="toggleMobile()" class="py-2 border-b border-gray-100">Profilaktika</a>
+            <a href="#turarjoy" onclick="toggleMobile()" class="py-2 border-b border-gray-100">Turar joy</a>
+            <a href="#hamkorlik" onclick="toggleMobile()" class="py-2 border-b border-gray-100">Hamkorlik</a>
+            <div class="flex gap-3 mt-4">
+                <button onclick="openModal('loginModal'); toggleMobile();" class="flex-1 py-3 border border-gray-300 rounded-lg">Kirish</button>
+                <button onclick="openModal('registerModal'); toggleMobile();" class="flex-1 py-3 bg-primary text-white rounded-lg">Ro'yxatdan o'tish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="pt-28 pb-20 px-6 bg-gradient-to-br from-primary/10 via-teal-50 to-transparent relative overflow-hidden">
+        <div class="absolute top-20 right-0 w-72 h-72 bg-primary/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-teal-100/50 rounded-full blur-3xl"></div>
+        <div class="max-w-4xl mx-auto text-center relative">
+            <div class="inline-block px-4 py-2 bg-primary/10 text-primary text-sm font-medium rounded-full mb-6">
+                🎓 Xalqaro innovatsion universitet
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6 text-gray-900">
+                Tyutorlar uchun <span class="text-primary">onlayn hisobot</span> platformasi
+            </h1>
+            <p class="text-gray-600 text-lg md:text-xl mb-10 max-w-2xl mx-auto">
+                Vazirlar Mahkamasi 656-son qarori asosida choraklik hisobotlarni qulay va tezkor taqdim eting
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="openModal('reportModal')" class="px-8 py-4 bg-primary text-white rounded-xl font-semibold hover:bg-primary/90 transition shadow-lg shadow-primary/25">
+                    📤 Hisobot yuborish
+                </button>
+                <a href="#yonalishlar" class="px-8 py-4 border-2 border-gray-200 rounded-xl font-semibold hover:border-primary hover:text-primary transition">
+                    Batafsil →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="py-12 px-6 bg-white border-y border-gray-100">
+        <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-3xl font-bold text-primary">6</div>
+                <div class="text-gray-500 text-sm">Yo'nalishlar</div>
+            </div>
+            <div>
+                <div class="text-3xl font-bold text-primary">656</div>
+                <div class="text-gray-500 text-sm">VM Qarori</div>
+            </div>
+            <div>
+                <div class="text-3xl font-bold text-primary">4</div>
+                <div class="text-gray-500 text-sm">Chorak</div>
+            </div>
+            <div>
+                <div class="text-3xl font-bold text-primary">24/7</div>
+                <div class="text-gray-500 text-sm">Platforma</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Yo'nalishlar -->
+    <section id="yonalishlar" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-14">
+                <span class="text-primary font-medium">📋 I. Bo'lim</span>
+                <h2 class="text-3xl font-bold mt-2">Normativ-huquqiy hujjatlar</h2>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Tyutorning amaldagi qonunchilik hujjatlari va ichki tartib-qoidalardan xabardorligi</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="p-8 bg-gradient-to-br from-white to-gray-50 rounded-2xl border border-gray-200 hover:shadow-xl transition group">
+                    <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-5 group-hover:bg-primary/20 transition">
+                        <span class="text-2xl">📖</span>
+                    </div>
+                    <h3 class="font-bold text-lg mb-3">Tyutor xabardorligi</h3>
+                    <p class="text-gray-500">Amaldagi qonunchilik hujjatlari, OTM "Odob-axloq kodeksi", ichki tartib-qoidalari va boshqa ichki hujjatlaridan xabardorligi</p>
+                </div>
+                <div class="p-8 bg-gradient-to-br from-white to-gray-50 rounded-2xl border border-gray-200 hover:shadow-xl transition group">
+                    <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-5 group-hover:bg-primary/20 transition">
+                        <span class="text-2xl">👥</span>
+                    </div>
+                    <h3 class="font-bold text-lg mb-3">Talabalarga tanishtirish</h3>
+                    <p class="text-gray-500">Talabalarga amaldagi qonunchilik hujjatlari, "Odob-axloq kodeksi", ichki tartib-qoidalari tanishtirilganligi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tadbirlar -->
+    <section id="tadbirlar" class="py-20 px-6 bg-gradient-to-b from-white to-secondary/30">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-14">
+                <span class="text-primary font-medium">🎯 II. Bo'lim</span>
+                <h2 class="text-3xl font-bold mt-2">Darsdan tashqari vaqtlarni tashkil etish</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-6 bg-white rounded-2xl border border-gray-100 hover:border-primary/30 hover:shadow-lg transition text-center">
+                    <div class="text-4xl mb-4">🎨</div>
+                    <h3 class="font-semibold mb-2">To'garaklar</h3>
+                    <p class="text-gray-500 text-sm">Mavjud to'garaklar haqida ma'lumot va jalb qilish</p>
+                </div>
+                <div class="p-6 bg-white rounded-2xl border border-gray-100 hover:border-primary/30 hover:shadow-lg transition text-center">
+                    <div class="text-4xl mb-4">📚</div>
+                    <h3 class="font-semibold mb-2">Axborot markazi</h3>
+                    <p class="text-gray-500 text-sm">Axborot resurs markazidan foydalanish</p>
+                </div>
+                <div class="p-6 bg-white rounded-2xl border border-gray-100 hover:border-primary/30 hover:shadow-lg transition text-center">
+                    <div class="text-4xl mb-4">💡</div>
+                    <h3 class="font-semibold mb-2">Maslahatlar</h3>
+                    <p class="text-gray-500 text-sm">Yakka va jamoaviy maslahatlar</p>
+                </div>
+                <div class="p-6 bg-white rounded-2xl border border-gray-100 hover:border-primary/30 hover:shadow-lg transition text-center">
+                    <div class="text-4xl mb-4">🎭</div>
+                    <h3 class="font-semibold mb-2">Madaniy tashriflar</h3>
+                    <p class="text-gray-500 text-sm">Teatr, muzey va ko'ngilochar maskanlar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ma'naviy-ma'rifiy -->
+    <section class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-primary font-medium">🏆 III. Bo'lim</span>
+                    <h2 class="text-3xl font-bold mt-2 mb-6">Ma'naviy-ma'rifiy tadbirlar</h2>
+                    <p class="text-gray-600 mb-8">Tanlovlar, festivallar va olimpiadalarni targ'ib qilish hamda talabalarni jalb qilishdagi faollik</p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 bg-white rounded-xl border border-gray-100">
+                            <span class="text-2xl">🎪</span>
+                            <span>Madaniy, ilmiy-ijodiy, sport tadbirlari</span>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-white rounded-xl border border-gray-100">
+                            <span class="text-2xl">🎉</span>
+                            <span>Milliy bayramlar va tarixiy xotira kunlari</span>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-white rounded-xl border border-gray-100">
+                            <span class="text-2xl">🥇</span>
+                            <span>Tanlovlar, festivallar va olimpiadalar</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-primary/20 to-teal-100 rounded-3xl p-10 text-center">
+                    <div class="text-7xl mb-6">🎓</div>
+                    <h3 class="text-xl font-bold mb-2">Talabalar faolligi</h3>
+                    <p class="text-gray-600">Davra suhbatlari va uchrashuvlardagi tashabbuskorlik</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profilaktika -->
+    <section id="profilaktika" class="py-20 px-6 bg-gradient-to-br from-red-50 to-orange-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-14">
+                <span class="text-red-600 font-medium">🛡️ IV. Bo'lim</span>
+                <h2 class="text-3xl font-bold mt-2">Profilaktika ishlari</h2>
+                <p class="text-gray-600 mt-4">Huquqbuzarlik, giyohvandlik va jinoyatchilikning oldini olish</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="p-6 bg-white/80 backdrop-blur rounded-2xl border border-red-100">
+                    <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center mb-4">⚠️</div>
+                    <h3 class="font-bold mb-2">Targ'ibot-tashviqot</h3>
+                    <p class="text-gray-500 text-sm">Korrupsiya, giyohvandlik, psixotrop moddalar iste'moli, odam savdosi oldini olish</p>
+                </div>
+                <div class="p-6 bg-white/80 backdrop-blur rounded-2xl border border-red-100">
+                    <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mb-4">📢</div>
+                    <h3 class="font-bold mb-2">Tadbirlarda ishtirok</h3>
+                    <p class="text-gray-500 text-sm">Talabalarni profilaktika tadbirlarida ishtirokini ta'minlash</p>
+                </div>
+                <div class="p-6 bg-white/80 backdrop-blur rounded-2xl border border-red-100">
+                    <div class="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center mb-4">💬</div>
+                    <h3 class="font-bold mb-2">Tushuntirish ishlari</h3>
+                    <p class="text-gray-500 text-sm">Intizomsizlik yoki illatlarga moyil talabalar bilan ishlash</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Turar joy -->
+    <section id="turarjoy" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-100 rounded-3xl p-10">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white/70 rounded-xl p-4 text-center">
+                            <div class="text-3xl mb-2">🏠</div>
+                            <div class="text-sm text-gray-600">Turar joy</div>
+                        </div>
+                        <div class="bg-white/70 rounded-xl p-4 text-center">
+                            <div class="text-3xl mb-2">🏢</div>
+                            <div class="text-sm text-gray-600">Ijara</div>
+                        </div>
+                        <div class="bg-white/70 rounded-xl p-4 text-center">
+                            <div class="text-3xl mb-2">🏡</div>
+                            <div class="text-sm text-gray-600">Xususiy uy</div>
+                        </div>
+                        <div class="bg-white/70 rounded-xl p-4 text-center">
+                            <div class="text-3xl mb-2">👨‍👩‍👧</div>
+                            <div class="text-sm text-gray-600">Qarindoshlar</div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <span class="text-primary font-medium">🏠 V. Bo'lim</span>
+                    <h2 class="text-3xl font-bold mt-2 mb-6">Turar joy bilan ta'minlash</h2>
+                    <div class="space-y-4 text-gray-600">
+                        <p class="flex items-start gap-3">
+                            <span class="text-primary mt-1">✓</span>
+                            Talabalar yashash joyi haqida ma'lumotlar bazasini shakllantirish
+                        </p>
+                        <p class="flex items-start gap-3">
+                            <span class="text-primary mt-1">✓</span>
+                            Ijara xonadonlari bazasini (zaxira) shakllantirish
+                        </p>
+                        <p class="flex items-start gap-3">
+                            <span class="text-primary mt-1">✓</span>
+                            Talabalar holidan xabar olish va muammolarni bartaraf etish
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hamkorlik -->
+    <section id="hamkorlik" class="py-20 px-6 bg-white">
+        <div class="max-w-6xl mx-auto text-center">
+            <span class="text-primary font-medium">🤝 VI. Bo'lim</span>
+            <h2 class="text-3xl font-bold mt-2 mb-4">Mahalla va ota-onalar bilan hamkorlik</h2>
+            <p class="text-gray-600 mb-12">Ijtimoiy himoyaga muhtoj talabalar bilan ishlash</p>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 bg-gradient-to-b from-gray-50 to-white rounded-2xl border border-gray-100">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-5">
+                        <span class="text-3xl">👨‍👩‍👧‍👦</span>
+                    </div>
+                    <h3 class="font-bold mb-3">Ota-onalar bilan aloqa</h3>
+                    <p class="text-gray-500 text-sm">Yig'ilishlar tashkil etish (onlayn/oflayn) va muammoli talabalar bilan ishlash</p>
+                </div>
+                <div class="p-8 bg-gradient-to-b from-gray-50 to-white rounded-2xl border border-gray-100">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-5">
+                        <span class="text-3xl">🏘️</span>
+                    </div>
+                    <h3 class="font-bold mb-3">Mahalla hamkorligi</h3>
+                    <p class="text-gray-500 text-sm">Profilaktika inspektori va jamoatchilik bilan hamkorlik</p>
+                </div>
+                <div class="p-8 bg-gradient-to-b from-gray-50 to-white rounded-2xl border border-gray-100">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-5">
+                        <span class="text-3xl">💝</span>
+                    </div>
+                    <h3 class="font-bold mb-3">Ijtimoiy yordam</h3>
+                    <p class="text-gray-500 text-sm">Ijtimoiy himoyaga muhtoj va ehtiyojmand talabalar bilan ishlash</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20 px-6">
+        <div class="max-w-3xl mx-auto text-center bg-gradient-to-r from-primary to-teal-600 rounded-3xl p-12 text-white relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+            <div class="absolute bottom-0 left-0 w-32 h-32 bg-white/10 rounded-full translate-y-1/2 -translate-x-1/2"></div>
+            <div class="relative">
+                <h2 class="text-3xl font-bold mb-4">Choraklik hisobotingizni taqdim eting</h2>
+                <p class="mb-8 opacity-90">VM 656-son qarori talablariga muvofiq • Muddat: 15-dekabr</p>
+                <button onclick="openModal('reportModal')" class="px-10 py-4 bg-white text-primary rounded-xl font-bold hover:bg-gray-100 transition shadow-lg">
+                    📤 Hisobot yuborish
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 py-10 px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-center md:text-left">
+                    <div class="text-xl font-bold text-primary mb-2">Tyutor XIU</div>
+                    <div class="text-gray-500 text-sm">Xalqaro innovatsion universitet</div>
+                </div>
+                <div class="text-gray-500 text-sm">
+                    Aloqa: (94) 600-1796 • N.Bektemirov
+                </div>
+                <div class="text-gray-400 text-sm">
+                    © 2025 Barcha huquqlar himoyalangan
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal fixed inset-0 bg-black/50 z-50 items-center justify-center p-4" onclick="closeModal(event, 'loginModal')">
+        <div class="bg-white rounded-2xl p-8 w-full max-w-md" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">Kirish</h3>
+                <button onclick="closeModalDirect('loginModal')" class="text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
+            </div>
+            <form class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-2">Login</label>
+                    <input type="text" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-primary" placeholder="Login kiriting">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Parol</label>
+                    <input type="password" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-primary" placeholder="Parol kiriting">
+                </div>
+                <button type="submit" class="w-full py-3 bg-primary text-white rounded-xl font-semibold hover:bg-primary/90 transition">Kirish</button>
+            </form>
+            <p class="text-center text-gray-500 text-sm mt-4">
+                Akkauntingiz yo'qmi? <button onclick="closeModalDirect('loginModal'); openModal('registerModal')" class="text-primary font-medium">Ro'yxatdan o'ting</button>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal fixed inset-0 bg-black/50 z-50 items-center justify-center p-4" onclick="closeModal(event, 'registerModal')">
+        <div class="bg-white rounded-2xl p-8 w-full max-w-md max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">Ro'yxatdan o'tish</h3>
+                <button onclick="closeModalDirect('registerModal')" class="text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
+            </div>
+            <form class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-2">F.I.O</label>
+                    <input type="text" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-primary" placeholder="To'liq ismingiz">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Fakultet</label>
+                    <select class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-primary">
+                        <option>Fakultetni tanlang</option>
+                        <option>Axborot texnologiyalari</option>
+                        <option>Iqtisodiyot</option>
+                        <option>Pedagogika</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Telefon</label>
+                    <input type="tel" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-primary" placeholder="+998 90 123 45 67">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Login</label>
+                    <input type="text" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-primary" placeholder="Login yarating">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Parol</label>
+                    <input type="password" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-primary" placeholder="Parol yarating">
+                </div>
+                <button type="submit" class="w-full py-3 bg-primary text-white rounded-xl font-semibold hover:bg-primary/90 transition">Ro'yxatdan o'tish</button>
+            </form>
+            <p class="text-center text-gray-500 text-sm mt-4">
+                Akkauntingiz bormi? <button onclick="closeModalDirect('registerModal'); openModal('loginModal')" class="text-primary font-medium">Kirish</button>
+            </p>
+        </div>
+    </div>
+
+    <!-- Report Modal -->
+    <div id="reportModal" class="modal fixed inset-0 bg-black/50 z-50 items-center justify-center p-4" onclick="closeModal(event, 'reportModal')">
+        <div class="bg-white rounded-2xl p-8 w-full max-w-lg max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">Hisobot yuborish</h3>
+                <button onclick="closeModalDirect('reportModal')" class="text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
+            </div>
+            <form class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-2">Chorak</label>
+                    <select class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-primary">
+                        <option>Chorakni tanlang</option>
+                        <option>I chorak</option>
+                        <option>II chorak</option>
+                        <option>III chorak</option>
+                        <option>IV chorak</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Guruh</label>
+                    <input type="text" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-primary" placeholder="Guruh raqami">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Hisobot fayli</label>
+                    <div class="border-2 border-dashed border-gray-200 rounded-xl p-6 text-center hover:border-primary transition cursor-pointer">
+                        <div class="text-4xl mb-2">📎</div>
+                        <p class="text-gray-500 text-sm">Faylni yuklash uchun bosing</p>
+                        <input type="file" class="hidden">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Izoh</label>
+                    <textarea class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-primary h-24 resize-none" placeholder="Qo'shimcha izoh..."></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 bg-primary text-white rounded-xl font-semibold hover:bg-primary/90 transition">📤 Yuborish</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function toggleMobile() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        }
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal(event, id) {
+            if (event.target === event.currentTarget) {
+                document.getElementById(id).classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+        function closeModalDirect(id) {
+            document.getElementById(id).classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    </script>
+</body>
+</html>
